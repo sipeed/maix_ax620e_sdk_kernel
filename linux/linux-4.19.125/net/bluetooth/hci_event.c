@@ -5124,6 +5124,12 @@ static void process_adv_report(struct hci_dev *hdev, u8 type, bdaddr_t *bdaddr,
 	u32 flags;
 	u8 *ptr, real_len;
 
+	if (len > HCI_MAX_AD_LENGTH) {
+		bt_dev_err_ratelimited(hdev, "Dropping oversized adv report (%u bytes)",
+				       len);
+		return;
+	}
+
 	switch (type) {
 	case LE_ADV_IND:
 	case LE_ADV_DIRECT_IND:
